@@ -11,10 +11,11 @@ app.get("/", (req, res) => {
 });
 
 app.use(express.json());
-connectDB();
+app.use("/api/v1/task", TaskRoutes)
 
-app.use("api/v1/task", TaskRoutes)
+connectDB();
 
 app.listen(3000, () => {
   console.log("Server is running on port 3000");
 });
+
