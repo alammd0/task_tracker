@@ -4,6 +4,7 @@ import Task from "../models/task";
 // create a new task
 export const createTask = async (req : Request, res : Response) => {
     try{
+        
         const { title, description, status} = req.body;
 
         if(!title || !description || !status){
@@ -12,17 +13,17 @@ export const createTask = async (req : Request, res : Response) => {
             })
         }
 
-        if(title.length > 10){
-            return res.status(400).json({
-                message : "Title should not exceed 10 characters"
-            })
-        }
+        // if(title.length < 10){
+        //     return res.status(400).json({
+        //         message : "Title should not exceed 10 characters"
+        //     })
+        // }
 
-        if(description.length > 200){
-            return res.status(400).json({
-                message : "Description should not exceed 200 characters"
-            })
-        }
+        // if(description.length < 150){
+        //     return res.status(400).json({
+        //         message : "Description should not exceed 200 characters"
+        //     })
+        // }
 
         const task = await Task.create({
             title,
@@ -40,7 +41,7 @@ export const createTask = async (req : Request, res : Response) => {
             message : "Internal server error"
         })
     }
-}
+}   
 
 // update a task 
 export const updateTask = async (req : Request, res : Response) => {
@@ -63,25 +64,11 @@ export const updateTask = async (req : Request, res : Response) => {
         }
 
         if(title){
-            if(title.length > 10){
-                return res.status(400).json({
-                    message : "Title should not exceed 10 characters"
-                })
-            }
-            else{
-                task.title = title
-            }
+            task.title = title
         }
 
         if(description){
-            if(description.length > 200){
-                return res.status(400).json({
-                    message : "Description should not exceed 200 characters"
-                })
-            }
-            else{
-                task.description = description
-            }
+            task.description = description
         }
 
         // here we can update the status
